@@ -1,0 +1,11 @@
+services:
+  portfolio-front:
+    build: .
+    container_name: portfolio-front
+    restart: unless-stopped
+    networks:
+      - cloudflare
+
+networks:
+  cloudflare:
+    external: true

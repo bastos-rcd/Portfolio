@@ -5,7 +5,6 @@ services:
     restart: unless-stopped
     networks:
       - cloudflare
-      - portfolio
     environment:
       - PB_ADMIN_EMAIL=${PB_ADMIN_EMAIL}
       - PB_ADMIN_PASSWORD=${PB_ADMIN_PASSWORD}
@@ -16,8 +15,6 @@ services:
 
 networks:
   cloudflare:
-    external: true
-  portfolio:
     external: true
 
 volumes:
