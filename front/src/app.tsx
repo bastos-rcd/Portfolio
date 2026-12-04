@@ -1,9 +1,11 @@
 import { useEffect } from "react";
 
+import { Profile } from "@/components/profile/profile";
+import { Projects } from "@/components/projects/projects";
+
 import { useResource } from "@/hooks/use-resource";
 
 import { fetchContactLinks, fetchProfile, fetchProjects } from "@/lib/api";
-import { Profile } from "./components/profile/profile";
 
 export default function App() {
   const profile = useResource(fetchProfile);
@@ -18,26 +20,18 @@ export default function App() {
 
   return (
     <div className="relative min-h-dvh">
-      {/* <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 bg-[radial-gradient(50rem_30rem_at_0%_0%,rgba(255,184,41,0.07),transparent)]"
-      /> */}
-
-      <div className="relative mx-auto grid max-w-6xl gap-10 p-10">
-        <header className="lg:sticky lg:top-0 lg:self-start">
+      <div className="relative mx-auto grid max-w-6xl gap-10 p-10 lg:grid-cols-[5fr_6fr]">
+        <header className="lg:sticky lg:top-10 lg:self-start">
           {profile.data && links.data && (
             <Profile profile={profile.data} links={links.data ?? []} />
           )}
         </header>
 
-        {/* <main className="lg:py-16">
-          <Projects
-            projects={projects.data ?? []}
-            loading={projects.loading}
-            error={projects.error}
-            onRetry={projects.retry}
-          />
-        </main> */}
+        <Projects
+          projects={projects.data ?? []}
+          loading={projects.loading}
+          error={projects.error}
+        />
       </div>
     </div>
   );
