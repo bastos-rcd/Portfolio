@@ -1,0 +1,21 @@
+services:
+  portfolio-pb:
+    image: ghcr.io/muchobien/pocketbase:0.40.6
+    container_name: portfolio-pb
+    restart: unless-stopped
+    networks:
+      - cloudflare
+    environment:
+      - PB_ADMIN_EMAIL=${PB_ADMIN_EMAIL}
+      - PB_ADMIN_PASSWORD=${PB_ADMIN_PASSWORD}
+      - TZ=Europe/Paris
+    volumes:
+      - portfoliopb_data:/pb/pb_data
+      - ./migrations:/pb_migrations
+
+networks:
+  cloudflare:
+    external: true
+
+volumes:
+  portfoliopb_data:
